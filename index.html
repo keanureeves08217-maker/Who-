@@ -1106,12 +1106,14 @@
     </div>
 
     <script>
-// Number formatting function - ADD THIS FIRST
+// Number formatting function - Ensures US format (2,900.00)
 function formatNumberWithCommas(number) {
-    return Number(number).toLocaleString('en-US', {
+    // Convert to number and format with US locale for guaranteed comma/dot placement
+    return new Intl.NumberFormat('en-US', {
         minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+        maximumFractionDigits: 2,
+        useGrouping: true
+    }).format(Number(number));
 }
 
 // Then rest of your code...
